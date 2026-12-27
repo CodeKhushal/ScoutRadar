@@ -70,9 +70,11 @@ class Settings(BaseSettings):
     github_client_id: str = ""
     github_client_secret: str = ""
 
-    # Email & OTP Verification (free via console dev log or any SMTP server)
-    email_provider: Literal["console", "smtp"] = "console"
+    # Email & OTP Verification (free via console dev log, Brevo HTTPS API, or SMTP)
+    email_provider: Literal["console", "brevo", "smtp"] = "console"
     email_from: str = "noreply@scoutradar.local"
+    email_from_name: str = "ScoutRadar"
+    brevo_api_key: str = ""
     smtp_host: str = ""
     smtp_port: int = Field(default=587, ge=1, le=65535)
     smtp_username: str = ""

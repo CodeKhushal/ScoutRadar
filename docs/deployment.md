@@ -11,7 +11,7 @@
 | **Frontend (React SPA)** | **Vercel** | Hobby (Free) | Global CDN, automatic HTTPS, SPA rewrites via `frontend/vercel.json` |
 | **Backend API + Worker** | **Render** | Free Web Service | Uses `backend/Dockerfile` + `EMBEDDED_WORKER=true` so API and monitoring worker run in one free container |
 | **PostgreSQL Database** | **Neon** | Free Tier | Serverless Postgres (`sslmode` auto-normalized to `ssl=require` for `asyncpg`) |
-| **Email OTP (Free)** | **Gmail App Password** or **Brevo Free SMTP** | Free | Works out of the box via `EMAIL_PROVIDER=smtp` |
+| **Email OTP (Free)** | **Brevo HTTPS API** | Free (300/day, no card) | Works over HTTPS port 443 on Render Free (SMTP ports are blocked) |
 | **AI Investigation (Free)** | **Google Gemini API** | Free Tier | `gemini-2.5-flash` free quota (or fallback to `mock` offline mode) |
 | **OAuth (Free)** | **Google Cloud + GitHub OAuth** | Free | Register production callback URLs |
 | **CI/CD (Free)** | **GitHub Actions** | Free (public repo) | `.github/workflows/ci.yml` |
@@ -68,10 +68,10 @@ git push origin main
 | `OAUTH_REDIRECT_BASE_URL` | `https://scoutradar-api.onrender.com` | If using OAuth |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | From Google Cloud Console | Optional |
 | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | From GitHub OAuth Apps | Optional |
-| `EMAIL_PROVIDER` | `smtp` (or `console` if skipping real email) | Yes |
-| `EMAIL_FROM` | `your-email@gmail.com` | If `smtp` |
-| `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `587` | If `smtp` |
-| `SMTP_USERNAME` / `SMTP_PASSWORD` | Gmail address / 16-char App Password | If `smtp` |
+| `EMAIL_PROVIDER` | `brevo` (recommended on Render Free) or `console` | Yes |
+| `EMAIL_FROM` | Your verified Brevo sender email | If `brevo` |
+| `EMAIL_FROM_NAME` | `ScoutRadar` | Optional |
+| `BREVO_API_KEY` | From Brevo → SMTP & API → API Keys | If `brevo` |
 | `AI_DEFAULT_PROVIDER` | `gemini` (or `mock` without key) | Yes |
 | `GEMINI_API_KEY` | From Google AI Studio (free tier) | Optional |
 | `AI_EMBEDDING_PROVIDER` | `local` (free, zero API calls) or `gemini` | Recommended: `local` |

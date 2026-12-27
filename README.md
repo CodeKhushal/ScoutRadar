@@ -127,7 +127,8 @@ Authorized callback URLs to register in each provider console:
 New email/password registrations trigger a 6-digit OTP (hashed with HMAC-SHA256, 10-minute expiry, 5 max attempts, 60s resend cooldown). OAuth accounts with verified provider emails are marked verified automatically.
 
 - **Local dev (default, free):** `EMAIL_PROVIDER=console` prints the 6-digit OTP code in the backend terminal logs.
-- **Real free email via SMTP:** Set `EMAIL_PROVIDER=smtp` plus `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, and `SMTP_PASSWORD` (works with Gmail App Passwords, Brevo free SMTP, or local Mailpit).
+- **Production free HTTPS email (recommended for Render Free):** Set `EMAIL_PROVIDER=brevo`, `EMAIL_FROM` (verified Brevo sender), and `BREVO_API_KEY` (300 emails/day free, no credit card, bypasses blocked SMTP ports).
+- **Local / non-blocked SMTP:** Set `EMAIL_PROVIDER=smtp` plus `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, and `SMTP_PASSWORD`.
 
 ---
 
