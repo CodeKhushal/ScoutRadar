@@ -12,7 +12,7 @@ class GeminiProvider:
         self,
         *,
         api_key: str,
-        default_model: str = "gemini-2.5-flash",
+        default_model: str = "gemini-3.5-flash-lite",
         embedding_model: str = "text-embedding-004",
         timeout_seconds: int = 30,
         transport: httpx.AsyncBaseTransport | None = None,

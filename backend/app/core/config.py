@@ -115,7 +115,7 @@ class Settings(BaseSettings):
     ai_request_timeout_seconds: int = Field(default=30, ge=5, le=120)
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embedding_model: str = "text-embedding-004"
 
     openai_api_key: str = ""
