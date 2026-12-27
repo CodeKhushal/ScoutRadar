@@ -20,11 +20,13 @@ from app.modules.monitors.models import Monitor
 from app.modules.monitors.service import get_monitor
 
 RANGE_DELTAS: dict[str, timedelta] = {
+    "1h": timedelta(hours=1),
+    "6h": timedelta(hours=6),
     "24h": timedelta(hours=24),
     "7d": timedelta(days=7),
     "30d": timedelta(days=30),
 }
-BucketSize = Literal["hour", "day"]
+BucketSize = Literal["minute", "hour", "day"]
 
 
 def _ensure_utc(dt: datetime) -> datetime:
@@ -62,7 +64,12 @@ def resolve_time_window(
         raise BadRequestError("'from' must be earlier than 'to'", code="INVALID_TIME_WINDOW")
 
     span = end - start
-    bucket: BucketSize = "hour" if span <= timedelta(hours=48) else "day"
+    if span <= timedelta(hours=1):
+        bucket: BucketSize = "minute"
+    elif span <= timedelta(hours=48):
+        bucket = "hour"
+    else:
+        bucket = "day"
     return label, start, end, bucket
 
 

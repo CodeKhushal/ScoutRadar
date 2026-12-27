@@ -9,6 +9,16 @@ from app.modules.analytics.service import resolve_time_window
 def test_resolve_time_window_presets_and_buckets() -> None:
     now = datetime(2026, 12, 26, 12, 0, tzinfo=UTC)
 
+    label, start, end, bucket = resolve_time_window(range_preset="1h", now=now)
+    assert label == "1h"
+    assert end - start == timedelta(hours=1)
+    assert bucket == "minute"
+
+    label, start, end, bucket = resolve_time_window(range_preset="6h", now=now)
+    assert label == "6h"
+    assert end - start == timedelta(hours=6)
+    assert bucket == "hour"
+
     label, start, end, bucket = resolve_time_window(range_preset="24h", now=now)
     assert label == "24h"
     assert end - start == timedelta(hours=24)

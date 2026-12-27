@@ -46,9 +46,9 @@ export function formatPct(pct: number | null | undefined): string {
   return `${pct.toFixed(2)}%`;
 }
 
-export function formatBucketLabel(iso: string, bucket: "hour" | "day"): string {
+export function formatBucketLabel(iso: string, bucket: "minute" | "hour" | "day"): string {
   const date = new Date(iso);
-  if (bucket === "hour") {
+  if (bucket !== "day") {
     return date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
   }
   return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });

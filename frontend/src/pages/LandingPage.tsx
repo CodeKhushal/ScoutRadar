@@ -48,7 +48,7 @@ const features = [
     icon: Bell,
     title: "Uptime, P95 & Alerts",
     description:
-      "Track availability, error rates, and PostgreSQL P95 latency trends across 24h, 7d, and 30d windows with deduplicated notifications.",
+      "Track availability, error rates, and PostgreSQL P95 latency trends across 1h, 6h, 24h, 7d, and 30d windows with deduplicated notifications.",
   },
 ];
 

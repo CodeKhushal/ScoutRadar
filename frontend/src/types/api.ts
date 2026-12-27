@@ -196,7 +196,7 @@ export interface NotificationItem {
   created_at: string;
 }
 
-export type TimeRange = "24h" | "7d" | "30d";
+export type TimeRange = "1h" | "6h" | "24h" | "7d" | "30d";
 
 export interface DashboardSummary {
   range: string;
@@ -226,7 +226,7 @@ export interface UptimeTrendPoint {
 export interface UptimeTrend {
   monitor_id: string | null;
   range: string;
-  bucket: "hour" | "day";
+  bucket: "minute" | "hour" | "day";
   from_at: string;
   to_at: string;
   points: UptimeTrendPoint[];
@@ -244,7 +244,7 @@ export interface PerformanceTrendPoint {
 export interface PerformanceTrend {
   monitor_id: string | null;
   range: string;
-  bucket: "hour" | "day";
+  bucket: "minute" | "hour" | "day";
   from_at: string;
   to_at: string;
   points: PerformanceTrendPoint[];

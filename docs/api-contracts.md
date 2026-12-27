@@ -81,7 +81,7 @@ Validation errors return `422 Unprocessable Entity` with structured field detail
 | Method | Path | Role | Purpose |
 |---|---|---|---|
 | GET | `/api/v1/monitors/{id}/checks` | Any member | Paginated check history (filter: `status`, `from`, `to`) |
-| GET | `/api/v1/monitors/{id}/metrics` | Any member | Uptime %, avg/min/max/P95 latency, error rate (query: `from`, `to` or `range=24h/7d/30d`) |
+| GET | `/api/v1/monitors/{id}/metrics` | Any member | Uptime %, avg/min/max/P95 latency, error rate (query: `from`, `to` or `range=1h/6h/24h/7d/30d`) |
 | GET | `/api/v1/monitors/{id}/status` | Any member | Current status snapshot + active incident ID if any |
 
 ### Incidents (`JWT + X-Workspace-ID`)

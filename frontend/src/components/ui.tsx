@@ -138,7 +138,7 @@ export function RangeSelector({
   value: TimeRange;
   onChange: (next: TimeRange) => void;
 }) {
-  const options: TimeRange[] = ["24h", "7d", "30d"];
+  const options: TimeRange[] = ["1h", "6h", "24h", "7d", "30d"];
   return (
     <div
       className="inline-flex rounded-lg border border-zinc-800 bg-zinc-900 p-0.5"

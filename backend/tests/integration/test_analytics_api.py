@@ -180,6 +180,14 @@ async def test_dashboard_summary_uptime_and_performance_trends(
     assert uptime.json()["bucket"] == "hour"
     assert len(uptime.json()["points"]) >= 1
 
+    uptime_hour = await client.get("/api/v1/dashboard/uptime?range=1h", headers=headers_a)
+    assert uptime_hour.status_code == 200
+    assert uptime_hour.json()["bucket"] == "minute"
+
+    uptime_six_hours = await client.get("/api/v1/dashboard/uptime?range=6h", headers=headers_a)
+    assert uptime_six_hours.status_code == 200
+    assert uptime_six_hours.json()["bucket"] == "hour"
+
     perf = await client.get(
         f"/api/v1/dashboard/performance?range=7d&monitor_id={mon_healthy}",
         headers=headers_a,
@@ -189,6 +197,14 @@ async def test_dashboard_summary_uptime_and_performance_trends(
     assert len(perf.json()["points"]) == 1
     assert perf.json()["points"][0]["avg_response_time_ms"] == 100.0
     assert perf.json()["points"][0]["error_rate_percentage"] == 0.0
+
+    perf_minute = await client.get(
+        f"/api/v1/dashboard/performance?range=1h&monitor_id={mon_down}",
+        headers=headers_a,
+    )
+    assert perf_minute.status_code == 200
+    assert perf_minute.json()["bucket"] == "minute"
+    assert len(perf_minute.json()["points"]) == 1
 
     # Cross-workspace monitor_id filter returns 404
     spoof = await client.get(
